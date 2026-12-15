@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#143b32">
+  <meta name="description" content="Қызылордадағы қалалық қоқыс контейнерлерін толу қаупіне қарай реттейтін оқу прототипі.">
+  <title>TazaAula AI — қалалық тазалықты жоспарлау</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top"><span class="brand-mark">T</span><span>Taza<span>Aula</span><small>AI</small></span></a>
+    <div class="top-meta"><span class="live-dot"></span> Оқу прототипі <span class="top-divider"></span> Қызылорда</div>
+  </header>
+
+  <main id="top">
+    <section class="intro">
+      <div class="intro-copy">
+        <p class="overline">SMART CITY · ҚАЛАЛЫҚ ТАЗАЛЫҚ</p>
+        <h1>Қоқыс жәшігін<br>толмай тұрып <em>жина.</em></h1>
+        <p class="intro-text">TazaAula AI контейнердің толу деңгейі мен толу жылдамдығын қарап, қай нүктеге тазалау көлігі алдымен баруы керегін ұсынады.</p>
+        <div class="intro-note"><span>✳</span> Сынақта жасанды дерек қолданылады. Бұл жүйе нақты қызметке өтініш жібермейді.</div>
+      </div>
+      <div class="intro-visual" aria-hidden="true">
+        <div class="sun-shape"></div><div class="leaf leaf-a"></div><div class="leaf leaf-b"></div>
+        <div class="bin-illustration"><div class="bin-lid"></div><div class="bin-body"><i></i><i></i><i></i></div><div class="bin-wheel one"></div><div class="bin-wheel two"></div></div>
+        <div class="spark spark-a">✦</div><div class="spark spark-b">✦</div>
+      </div>
+    </section>
+
+    <section class="dashboard" aria-label="Контейнерлерді бақылау тақтасы">
+      <div class="main-column">
+        <section class="panel form-panel">
+          <div class="panel-heading"><div><p class="panel-kicker">ЖЕКЕ ТЕКСЕРУ</p><h2>Контейнер жағдайын бағалау</h2></div><span class="step-chip">01 / КІРІС</span></div>
+          <p class="panel-subtitle">Аудан мен контейнер орнын көрсетіп, толу мәліметтерін енгізіңіз.</p>
+          <form id="bin-form" novalidate>
+            <div class="location-fields">
+              <label>Аудан немесе шағын аудан<input id="district" type="text" list="district-options" value="Титов шағын ауданы" placeholder="Мысалы: Титов шағын ауданы" required><datalist id="district-options"><option value="Абай даңғылы"><option value="Сырдария шағын ауданы"><option value="Титов шағын ауданы"><option value="Шұғыла"><option value="Тасбөгет"><option value="Сабалақ"></datalist><small>Тізімнен таңдаңыз немесе өзіңіз жазыңыз</small></label>
+              <label>Көше, аула немесе орын<input id="location-detail" type="text" value="аялдама маңы" maxlength="80" placeholder="Мысалы: 4-көше, 12-аула" required><small>Контейнерді табуға көмектесетін атау</small></label>
+            </div>            <div class="fields">
+              <label>Қазір қанша пайыз толған?<span class="input-unit"><input id="fill" type="number" min="0" max="100" value="78" required><b>%</b></span><small>0 мен 100 аралығы</small></label>
+              <label>Сағатына қанша пайыз толады?<span class="input-unit"><input id="rate" type="number" min="0" max="20" step="0.1" value="3.2" required><b>% / сағ</b></span><small>Соңғы бақылаулар бойынша</small></label>
+              <label>Соңғы рет қашан жиналды?<span class="input-unit"><input id="hours-since" type="number" min="0" max="72" value="18" required><b>сағ</b></span><small>0 мен 72 сағат аралығы</small></label>
+            </div>
+            <div id="error" class="error" role="alert" hidden></div>
+            <div class="form-buttons"><button class="primary-button" type="submit">Қауіпті есептеу <span>↗</span></button><button class="plain-button" id="reset-form" type="button">Мысалға қайтару</button></div>
+          </form>
+          <section id="prediction" class="prediction soon" aria-live="polite" hidden>
+            <div class="prediction-head"><div><span class="result-kicker">AI БОЛЖАМЫ</span><h3 id="prediction-title"></h3><small id="prediction-place" class="prediction-place"></small></div><span id="confidence" class="confidence"></span></div>
+            <p id="prediction-copy" class="prediction-copy"></p>
+            <div class="forecast"><div><small>6 сағаттан кейінгі болжам</small><b id="projected-fill"></b></div><div><small>100%-ға жету уақыты</small><b id="full-time"></b></div></div>
+          </section>
+        </section>
+
+        <section class="panel queue-panel">
+          <div class="panel-heading"><div><p class="panel-kicker">ЖИНАУ БАҒЫТЫ</p><h2>Қай нүктеден бастау керек?</h2></div><span class="step-chip">02 / КЕЗЕК</span></div>
+          <p class="panel-subtitle">Үлгі нүктелер және өзіңіз енгізген контейнер басымдық бойынша реттеледі.</p>
+          <ol id="priority-list" class="priority-list"></ol>
+        </section>
+      </div>
+
+      <aside class="side-column">
+        <section class="panel method-panel"><p class="panel-kicker">МОДЕЛЬ ҚАЛАЙ ШЕШЕДІ</p><div class="method-number">AI</div><h2>Ұқсас жағдайларды салыстырады</h2><p>Жаңа контейнердің толуын, толу жылдамдығын және соңғы тазалаудан бергі уақытын бұрынғы мысалдармен салыстырады.</p><div class="method-equation"><span>Толу</span><b>+</b><span>Жылдамдық</span><b>+</b><span>Уақыт</span></div><div class="model-status"><span class="live-dot"></span><span id="model-status">Оқыту мысалдары жүктелуде…</span></div></section>
+        <section class="panel legend-panel"><p class="panel-kicker">БАСЫМДЫҚТАР</p><div class="legend-row"><span class="legend-dot urgent-dot"></span><div><b>Шұғыл</b><small>Жинау бағытына бірінші қосу</small></div></div><div class="legend-row"><span class="legend-dot soon-dot"></span><div><b>Жақын уақытта</b><small>Келесі жүріске дейін қарастыру</small></div></div><div class="legend-row"><span class="legend-dot monitor-dot"></span><div><b>Бақылау</b><small>Келесі тексеру уақытын белгілеу</small></div></div></section>
+        <section class="impact-card"><span class="impact-icon">↘</span><div><b>Неге бұл маңызды?</b><p>Қоқыс толып төгілмей тұрып жинауды жоспарлау аула тазалығын сақтауға және көлік бағытын тиімді пайдалануға көмектеседі.</p></div></section>
+      </aside>
+    </section>
+
+    <section class="transparency"><span class="transparency-icon">i</span><div><b>Ашық ескерту</b><p>Оқыту деректері жасанды. Сенімділік көрсеткіші ресми дәлдік кепілі емес. Нақты жинау шешімін қызметкер тексеруі керек.</p></div><span class="sample-count">30 оқу мысалы</span></section>
+  </main>
+  <footer><span>TazaAula AI · Smart City жобасы</span><span>Жасанды деректер · Жеке мәлімет жиналмайды</span></footer>
+  <script src="./src/model.js"></script>
+  <script src="./src/app.js"></script>
+</body>
+</html>

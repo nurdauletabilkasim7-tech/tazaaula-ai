@@ -1,0 +1,10 @@
+{
+  "name": "tazaaula-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Қызылордадағы қоқыс контейнерлерін толу қаупіне қарай реттейтін оқу прототипі",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  }
+}
